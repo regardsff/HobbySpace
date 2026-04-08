@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Hobby Space</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --white:#FFF9F0;
+  --bg:#F7F2EB;
+  --ink:#081F5C;
+  --mid:#334EAC;
+  --blue:#334EAC;
+  --uni:#7096D1;
+  --venus:#BAD6EB;
+  --sky:#D0E3FF;
+  --border:#BAD6EB;
+}
+html{scroll-behavior:smooth;overflow-x:hidden;}
+body{font-family:Sora,sans-serif,sans-serif;background:var(--white);color:var(--ink);overflow-x:hidden;}
+
+/* PROGRESS */
+#prog{position:fixed;top:0;left:0;z-index:2000;height:3px;background:linear-gradient(90deg,var(--ink),var(--uni),var(--venus));width:0;transition:width .08s linear;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  height:68px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;
+  background:rgba(255,249,240,.96);
+  backdrop-filter:blur(20px);
+  border-bottom:2px solid var(--ink);
+}
+.n-logo{
+  font-family:"Sora";font-size:28px;letter-spacing:3px;
+  color:var(--ink);text-decoration:none;cursor:pointer;
+  display:flex;align-items:center;gap:4px;
+}
+.n-logo .logo-hobby{color:var(--ink);}
+.n-logo .logo-space{color:var(--blue);}
+.n-links{display:flex;gap:32px;list-style:none;}
+.n-links a{
+  font-size:13px;font-weight:600;color:var(--ink);
+  text-decoration:none;cursor:pointer;letter-spacing:.5px;
+  text-transform:uppercase;transition:color .2s;
+  position:relative;
+}
+.n-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:0;
+  height:2px;background:var(--blue);
+  transform:scaleX(0);transform-origin:left;transition:transform .25s;
+}
+.n-links a:hover::after{transform:scaleX(1);}
+.n-right{display:flex;gap:10px;}
+.btn-ghost{
+  background:transparent;color:var(--ink);
+  border:2px solid var(--ink);padding:9px 22px;border-radius:4px;
+  font-family:Sora,sans-serif;font-size:13px;font-weight:700;
+  cursor:pointer;transition:all .2s;letter-spacing:.3px;
+}
+.btn-ghost:hover{background:var(--ink);color:var(--white);}
+.btn-join{
+  background:var(--ink);color:var(--white);
+  border:2px solid var(--ink);padding:9px 22px;border-radius:4px;
+  font-family:Sora,sans-serif;font-size:13px;font-weight:700;
+  cursor:pointer;transition:all .2s;letter-spacing:.3px;
+}
+.btn-join:hover{background:var(--blue);border-color:var(--blue);}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.ham span{display:block;width:22px;height:2.5px;background:var(--ink);border-radius:2px;}
+
+/* PAGE SYSTEM */
+.page{display:none;min-height:100vh;}
+.page.active{display:block;}
+
+/* ═══ HERO ═══ */
+.hero{
+  min-height:100vh;padding-top:68px;
+  position:relative;overflow:hidden;
+  background:#C8DCF0;
+  display:flex;flex-direction:column;
+  justify-content:center;
+}
+
+/* Graffiti wall texture panel on right */
+.hero-wall{
+  position:absolute;right:0;top:0;bottom:0;
+  width:48%;z-index:0;overflow:hidden;
+  background:linear-gradient(135deg,transparent 0%,rgba(208,227,255,.15) 40%,rgba(186,214,235,.2) 100%);
+}
+
+.hero-wall::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to right,var(--white) 0%,transparent 40%);
+}
+
+/* Mural accent strip bottom */
+.hero-mural-strip{
+  position:absolute;bottom:0;left:0;right:0;
+  height:100px;overflow:hidden;z-index:1;
+  background:linear-gradient(to bottom,transparent,rgba(8,31,92,.04));
+}
+
+/* Hero background image */
+.hero-bg-photo{
+  position:absolute;inset:0;z-index:0;
+  background:url("https://images.unsplash.com/photo-1518655048521-f130df041f66?w=2560&q=100") center/cover no-repeat;
+}
+.hero-bg-photo::after{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 60% at 20% 30%, rgba(208,227,255,.7) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 80% 70%, rgba(186,214,235,.5) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 40% at 50% 10%, rgba(255,249,240,.6) 0%, transparent 50%);
+  animation:blobMove 12s ease-in-out infinite alternate;
+}
+
+/* Animated gradient orbs */
+.hero-orb{
+  position:absolute;border-radius:50%;filter:blur(60px);z-index:1;pointer-events:none;
+  animation:orbFloat 10s ease-in-out infinite;
+}
+.orb-a{
+  width:500px;height:500px;
+  background:radial-gradient(circle,rgba(208,227,255,.8) 0%,transparent 70%);
+  top:-100px;right:-80px;
+  animation-duration:14s;
+  animation-delay:0s;
+}
+.orb-b{
+  width:400px;height:400px;
+  background:radial-gradient(circle,rgba(186,214,235,.7) 0%,transparent 70%);
+  bottom:-80px;left:-60px;
+  animation-duration:11s;
+  animation-delay:-3s;
+}
+.orb-c{
+  width:300px;height:300px;
+  background:radial-gradient(circle,rgba(255,249,240,.6) 0%,transparent 70%);
+  top:40%;left:30%;
+  animation-duration:16s;
+  animation-delay:-6s;
+}
+@keyframes orbFloat{
+  0%{transform:translate(0,0) scale(1);}
+  33%{transform:translate(30px,-20px) scale(1.08);}
+  66%{transform:translate(-20px,30px) scale(.95);}
+  100%{transform:translate(10px,-10px) scale(1.04);}
+}
+@keyframes blobMove{
+  0%{background-position:0% 0%,100% 100%,50% 0%;}
+  50%{background-position:30% 20%,70% 80%,20% 50%;}
+  100%{background-position:10% 40%,90% 60%,60% 20%;}
+}
+
+/* Spray paint blobs - SVG style */
+.spray{
+  position:absolute;pointer-events:none;z-index:0;
+  border-radius:50%;filter:blur(40px);opacity:.15;
+}
+.sp1{width:300px;height:300px;background:var(--venus);top:-60px;right:20%;}
+.sp2{width:200px;height:200px;background:var(--uni);bottom:200px;left:10%;}
+.sp3{width:150px;height:150px;background:var(--sky);top:30%;right:5%;}
+
+/* Scribble underline SVG */
+.scribble-wrap{position:relative;display:inline-block;}
+.scribble-wrap svg{
+  position:absolute;bottom:-12px;left:-4px;right:-4px;
+  width:calc(100% + 8px);height:16px;
+  overflow:visible;
+}
+
+.hero-inner{
+  position:relative;z-index:2;
+  padding:60px 52px 200px;
+  max-width:700px;
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(8,31,92,.08);color:var(--ink);
+  border:1px solid rgba(8,31,92,.15);
+  padding:7px 16px;border-radius:3px;
+  font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:28px;
+  opacity:0;animation:up .6s .05s ease forwards;
+  font-family:Sora,sans-serif;
+  backdrop-filter:blur(8px);
+}
+.hero-tag-dot{width:6px;height:6px;border-radius:50%;background:var(--blue);animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+.hero h1{
+  font-family:"Sora";
+  font-size:clamp(72px,11vw,132px);
+  letter-spacing:2px;line-height:.9;
+  color:var(--ink);
+  opacity:0;animation:up .8s .12s ease forwards;
+  text-shadow:0 2px 20px rgba(8,31,92,.12);
+}
+.hero h1 .word-love{
+  color:var(--blue);
+  position:relative;display:inline-block;
+}
+.hero h1 .word-love::after{
+  content:'';
+  position:absolute;bottom:-6px;left:0;right:0;height:6px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8'%3E%3Cpath d='M0,4 Q10,0 20,4 Q30,8 40,4 Q50,0 60,4 Q70,8 80,4 Q90,0 100,4' stroke='%237096D1' stroke-width='2.5' fill='none'/%3E%3C/svg%3E") repeat-x;
+  background-size:60px 6px;
+}
+.hero-sub{
+  margin-top:24px;
+  font-size:18px;font-weight:400;
+  color:rgba(8,31,92,.65);line-height:1.65;max-width:480px;
+  opacity:0;animation:up .8s .22s ease forwards;
+  letter-spacing:.2px;
+}
+.hero-form{
+  margin-top:36px;
+  display:flex;gap:0;max-width:420px;
+  border:2px solid rgba(8,31,92,.25);border-radius:4px;
+  overflow:hidden;background:rgba(255,249,240,.6);
+  box-shadow:0 8px 32px rgba(8,31,92,.1),5px 5px 0 rgba(8,31,92,.15);
+  opacity:0;animation:up .8s .32s ease forwards;
+  backdrop-filter:blur(16px);
+}
+.hero-input{
+  flex:1;padding:15px 20px;
+  background:transparent;border:none;
+  font-family:Sora,sans-serif;font-size:14px;color:var(--ink);outline:none;
+}
+.hero-input::placeholder{color:rgba(8,31,92,.4);}
+.hero-cta{
+  background:var(--ink);color:var(--white);
+  padding:15px 26px;border:none;cursor:pointer;
+  font-family:Sora,sans-serif;font-size:13px;font-weight:700;
+  letter-spacing:.5px;text-transform:uppercase;
+  transition:background .2s;white-space:nowrap;
+}
+.hero-cta:hover{background:var(--blue);}
+.hero-note{
+  margin-top:12px;font-size:12px;color:rgba(8,31,92,.45);
+  opacity:0;animation:up .7s .42s ease forwards;
+  font-weight:500;
+}
+.hero-pills{
+  margin-top:24px;display:flex;flex-wrap:wrap;gap:8px;
+  opacity:0;animation:up .7s .48s ease forwards;
+}
+.hp{
+  padding:7px 16px;border-radius:100px;
+  font-size:12px;font-weight:700;cursor:pointer;
+  border:2px solid rgba(8,31,92,.2);background:rgba(255,249,240,.5);
+  color:var(--ink);transition:all .18s;
+  text-transform:uppercase;letter-spacing:.5px;
+  backdrop-filter:blur(8px);
+}
+.hp:hover{background:var(--ink);color:var(--white);transform:translateY(-2px);border-color:var(--ink);}
+.hp.active{background:var(--ink);color:var(--white);border-color:var(--ink);}
+
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* MARQUEE */
+.mq{
+  overflow:hidden;
+  border-top:2.5px solid var(--ink);
+  border-bottom:2.5px solid var(--ink);
+  padding:13px 0;
+  background:var(--venus);
+  position:relative;z-index:2;
+}
+.mq-track{display:flex;animation:mq 22s linear infinite;}
+.mq-item{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:0 20px;white-space:nowrap;
+  font-size:12px;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--ink);font-weight:700;flex-shrink:0;
+  font-family:Sora,sans-serif;
+}
+.mq-star{font-size:16px;color:var(--ink);}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* STATS */
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-bottom:2.5px solid var(--ink);
+}
+.sc{
+  padding:40px 36px;border-right:2.5px solid var(--ink);
+  background:var(--white);transition:background .2s;
+  position:relative;overflow:hidden;
+}
+.sc:last-child{border-right:none;}
+.sc:hover{background:var(--sky);}
+.sc-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--uni);margin-bottom:10px;font-weight:700;}
+.sc-num{font-family:"Sora";font-size:clamp(40px,5vw,60px);letter-spacing:1px;color:var(--ink);}
+
+/* SECTION */
+.sec{padding:96px 52px;}
+.wrap{max-width:1200px;margin:0 auto;}
+.eyebrow{
+  font-size:11px;letter-spacing:3px;text-transform:uppercase;
+  font-weight:700;color:var(--blue);margin-bottom:14px;
+  display:flex;align-items:center;gap:10px;
+}
+.eyebrow::before{content:"";width:24px;height:2px;background:var(--blue);}
+.sec-h{
+  font-family:"Sora";
+  font-size:clamp(40px,5.5vw,72px);
+  letter-spacing:1px;line-height:.95;color:var(--ink);
+}
+.sec-h .hl{
+  background:var(--venus);padding:2px 12px;border-radius:4px;
+  border-bottom:3px solid var(--blue);
+}
+.sec-h .hl-dark{
+  background:var(--ink);color:var(--white);
+  padding:2px 12px;border-radius:4px;
+}
+
+/* MURAL SHOWCASE */
+.mural-sec{background:var(--bg);padding:0;}
+.mural-grid{display:grid;grid-template-columns:1fr 1fr;height:500px;}
+.mg{overflow:hidden;position:relative;cursor:pointer;}
+.mg img{width:100%;height:100%;object-fit:cover;transition:transform .6s,filter .5s;filter:saturate(.8);}
+.mg:hover img{transform:scale(1.04);filter:saturate(1.1);}
+.mg-over{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,31,92,.85) 0%,transparent 50%);}
+.mg-content{position:absolute;bottom:0;left:0;right:0;padding:32px 36px;}
+.mg-tag{display:inline-block;padding:5px 14px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--white);border:1.5px solid rgba(255,249,240,.5);margin-bottom:10px;}
+.mg h3{font-family:"Sora";font-size:clamp(28px,3vw,44px);letter-spacing:1px;color:var(--white);}
+.mg p{font-size:14px;color:rgba(255,249,240,.65);margin-top:6px;font-weight:300;}
+
+/* HOBBY GRID */
+.hobby-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5px;background:var(--ink);border-top:2.5px solid var(--ink);}
+.hc{
+  position:relative;overflow:hidden;cursor:pointer;height:300px;
+  transition:all .3s;
+}
+.hc:first-child{grid-column:span 2;height:380px;}
+.hc img{width:100%;height:100%;object-fit:cover;transition:transform .6s,filter .5s;filter:brightness(.6) saturate(.7);}
+.hc:hover img{transform:scale(1.05);filter:brightness(.75) saturate(1);}
+.hc-over{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,31,92,.9) 0%,rgba(8,31,92,.1) 60%,transparent 100%);}
+.hc-content{position:absolute;bottom:0;left:0;right:0;padding:24px 28px;}
+.hc-tag{display:inline-block;padding:4px 12px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--white);border:1.5px solid rgba(255,249,240,.4);margin-bottom:8px;}
+.hc h3{font-family:"Sora";font-size:clamp(22px,2.5vw,36px);letter-spacing:1px;color:var(--white);line-height:1;}
+.hc p{font-size:13px;color:rgba(255,249,240,.55);margin-top:4px;font-weight:300;}
+
+/* GRAFFITI BANNER */
+.graffiti-banner{
+  position:relative;height:280px;overflow:hidden;
+  border-top:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);
+}
+.graffiti-banner-bg{
+  position:absolute;inset:0;
+  background:url("https://images.unsplash.com/photo-1518655048521-f130df041f66?w=2560&q=100") center/cover no-repeat;
+  transform:scale(1.04);
+  transition:transform 8s ease;
+}
+.graffiti-banner-bg::after{
+  content:'';position:absolute;inset:0;
+  background:rgba(8,31,92,.62);
+}
+.graffiti-banner::before{
+  content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+}
+.graffiti-text{
+  position:absolute;inset:0;z-index:2;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:12px;text-align:center;
+}
+.graffiti-text h2{
+  font-family:"Sora";
+  font-size:clamp(44px,7vw,90px);
+  letter-spacing:3px;color:var(--white);
+  line-height:.92;
+  text-shadow:3px 3px 0 rgba(8,31,92,.4);
+}
+.graffiti-text h2 em{color:var(--venus);font-style:normal;}
+.graffiti-text p{
+  font-size:16px;color:rgba(255,249,240,.7);
+  font-weight:300;max-width:480px;line-height:1.6;
+}
+
+/* PS */
+.ps-sec{background:var(--white);}
+.ps-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5px;background:var(--ink);border:2.5px solid var(--ink);margin-top:52px;}
+.ps-card{padding:52px 48px;position:relative;overflow:hidden;}
+.ps-card.prob{background:var(--white);}
+.ps-card.sol{background:var(--ink);}
+.ps-card.sol h3,.ps-card.sol p{color:var(--white);}
+.ps-card.sol p{color:rgba(255,249,240,.6);}
+.ps-big{font-family:"Sora";font-size:140px;line-height:1;color:rgba(8,31,92,.05);position:absolute;top:0;right:16px;letter-spacing:-4px;pointer-events:none;}
+.ps-card.sol .ps-big{color:rgba(255,249,240,.04);}
+.ps-label{display:inline-block;padding:5px 14px;border-radius:3px;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;}
+.ps-label.l1{background:var(--sky);color:var(--ink);}
+.ps-label.l2{background:var(--venus);color:var(--ink);}
+.ps-card h3{font-family:"Sora";font-size:34px;letter-spacing:1px;margin-bottom:14px;color:var(--ink);}
+.ps-card p{font-size:15px;line-height:1.8;color:var(--uni);font-weight:300;}
+
+/* FEATURES */
+.feat-sec{background:var(--bg);}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:52px;}
+.feat{
+  background:var(--white);border:2.5px solid var(--ink);
+  border-radius:4px;padding:40px 32px;
+  box-shadow:4px 4px 0 var(--ink);
+  transition:transform .2s,box-shadow .2s;
+}
+.feat:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);}
+.feat-n{font-family:"Sora";font-size:48px;color:var(--venus);line-height:1;margin-bottom:16px;letter-spacing:1px;}
+.feat h3{font-family:"Sora";font-size:26px;letter-spacing:1px;margin-bottom:10px;color:var(--ink);}
+.feat p{font-size:14px;color:var(--uni);line-height:1.75;font-weight:300;}
+.feat:nth-child(1){background:var(--sky);}
+.feat:nth-child(2){background:var(--venus);}
+.feat:nth-child(2) .feat-n{color:rgba(8,31,92,.18);}
+.feat:nth-child(3){background:var(--white);}
+
+/* HOW */
+.how-sec{background:var(--ink);padding:96px 52px;}
+.how-sec .eyebrow{color:var(--venus);}
+.how-sec .eyebrow::before{background:var(--venus);}
+.how-sec .sec-h{color:var(--white);}
+.how-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5px;background:rgba(255,249,240,.1);border:1px solid rgba(255,249,240,.1);border-radius:4px;overflow:hidden;margin-top:52px;}
+.step{padding:40px 32px;background:rgba(255,249,240,.03);transition:background .25s;}
+.step:hover{background:rgba(112,150,209,.15);}
+.step-n{font-family:"Sora";font-size:60px;color:rgba(186,214,235,.15);line-height:1;margin-bottom:20px;}
+.step h3{font-family:"Sora";font-size:22px;letter-spacing:1px;color:var(--white);margin-bottom:10px;}
+.step p{font-size:13px;color:rgba(255,249,240,.4);line-height:1.75;font-weight:300;}
+.step-bar{display:block;width:32px;height:3px;background:var(--venus);margin-top:20px;}
+
+/* VALUATION */
+.val-sec{background:var(--white);}
+.val-cards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:52px;}
+.vc{
+  background:var(--bg);border:2.5px solid var(--ink);
+  border-radius:4px;padding:28px 16px;text-align:center;
+  box-shadow:3px 3px 0 var(--ink);
+  transition:transform .2s,box-shadow .2s;
+}
+.vc:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink);}
+.vc-n{font-family:"Sora";font-size:30px;color:var(--blue);letter-spacing:1px;margin-bottom:6px;}
+.vc-l{font-size:12px;color:var(--uni);line-height:1.5;font-weight:500;}
+.val-total{
+  margin-top:12px;background:var(--ink);border-radius:4px;
+  padding:56px;display:flex;align-items:center;justify-content:space-between;
+  gap:40px;flex-wrap:wrap;border:2.5px solid var(--ink);
+  position:relative;overflow:hidden;
+}
+.val-total::before{content:'$';position:absolute;right:-10px;top:-20px;font-family:"Sora";font-size:260px;color:rgba(255,249,240,.03);line-height:1;pointer-events:none;}
+.vt-h{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,249,240,.3);margin-bottom:10px;font-weight:600;}
+.vt-n{font-family:"Sora";font-size:clamp(52px,7vw,88px);letter-spacing:-1px;color:var(--venus);line-height:1;}
+.vt-r{max-width:340px;font-size:14px;color:rgba(255,249,240,.4);line-height:1.8;font-weight:300;}
+
+/* CTA */
+.cta-sec{
+  position:relative;overflow:hidden;
+  padding:120px 52px;text-align:center;
+  background:var(--bg);
+  border-top:2.5px solid var(--ink);
+}
+.cta-sec h2{font-family:"Sora";font-size:clamp(48px,8vw,96px);letter-spacing:1px;line-height:.9;color:var(--ink);margin-bottom:20px;}
+.cta-sec h2 .hl{background:var(--venus);padding:0 12px;border-radius:4px;border-bottom:3px solid var(--blue);}
+.cta-sec>p{font-size:17px;color:var(--uni);max-width:460px;margin:0 auto 44px;line-height:1.75;font-weight:300;}
+.cta-form{display:flex;gap:0;max-width:460px;margin:0 auto;border:2.5px solid var(--ink);border-radius:4px;overflow:hidden;background:var(--white);box-shadow:5px 5px 0 var(--ink);}
+.cta-input{flex:1;padding:16px 22px;background:transparent;border:none;font-family:Sora,sans-serif;font-size:14px;color:var(--ink);outline:none;}
+.cta-input::placeholder{color:rgba(8,31,92,.35);}
+.cta-submit{padding:16px 28px;background:var(--ink);color:var(--white);border:none;font-family:Sora,sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:background .2s;white-space:nowrap;letter-spacing:.5px;text-transform:uppercase;}
+.cta-submit:hover{background:var(--blue);}
+.cta-note{margin-top:14px;font-size:12px;color:var(--uni);}
+
+/* FOOTER */
+footer{
+  background:var(--ink);padding:52px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;
+  border-top:4px solid var(--venus);
+}
+.f-logo{font-family:"Sora";font-size:24px;letter-spacing:3px;}
+.f-logo .fl-h{color:var(--white);}
+.f-logo .fl-s{color:var(--venus);}
+footer p{font-size:13px;color:rgba(255,249,240,.25);}
+.f-links{display:flex;gap:24px;}
+.f-links a{font-size:13px;color:rgba(255,249,240,.35);text-decoration:none;transition:color .2s;cursor:pointer;font-weight:500;text-transform:uppercase;letter-spacing:.5px;}
+.f-links a:hover{color:var(--venus);}
+
+/* HOBBIES PAGE */
+.page-hero{
+  padding:140px 52px 60px;
+  background:var(--white);border-bottom:2.5px solid var(--ink);
+}
+.page-hero h1{font-family:"Sora";font-size:clamp(52px,8vw,96px);letter-spacing:2px;color:var(--ink);}
+.page-hero h1 em{color:var(--blue);font-style:normal;}
+.page-hero p{font-size:17px;color:var(--uni);max-width:520px;margin-top:14px;font-weight:300;line-height:1.75;}
+.hobbies-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:52px 52px 96px;max-width:1240px;margin:0 auto;}
+.hobby-card{border-radius:4px;overflow:hidden;position:relative;height:300px;cursor:pointer;border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .2s,box-shadow .2s;}
+.hobby-card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);}
+.hobby-card img{width:100%;height:100%;object-fit:cover;filter:brightness(.6);transition:transform .5s,filter .4s;}
+.hobby-card:hover img{transform:scale(1.05);filter:brightness(.75);}
+.hobby-card-over{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,31,92,.9) 0%,transparent 55%);}
+.hobby-card-body{position:absolute;bottom:0;left:0;right:0;padding:24px 28px;}
+.hobby-tag{display:inline-block;padding:4px 12px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--white);border:1.5px solid rgba(255,249,240,.4);margin-bottom:8px;}
+.hobby-card h3{font-family:"Sora";font-size:26px;letter-spacing:1px;color:var(--white);}
+.hobby-card p{font-size:12px;color:rgba(255,249,240,.55);margin-top:3px;}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;max-width:1200px;margin:0 auto;}
+.about-img{border-radius:4px;overflow:hidden;height:500px;border:2.5px solid var(--ink);box-shadow:6px 6px 0 var(--ink);}
+.about-text h2{font-family:"Sora";font-size:clamp(40px,5vw,68px);letter-spacing:1px;line-height:.95;color:var(--ink);margin-bottom:18px;}
+.about-text h2 em{color:var(--blue);font-style:normal;}
+.about-text p{font-size:16px;color:var(--uni);line-height:1.85;font-weight:300;margin-bottom:12px;}
+.about-vals{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;}
+.av{border-radius:4px;padding:20px 18px;border:2.5px solid var(--ink);box-shadow:2px 2px 0 var(--ink);}
+.av:nth-child(1){background:var(--sky);}
+.av:nth-child(2){background:var(--bg);}
+.av:nth-child(3){background:var(--venus);}
+.av:nth-child(4){background:var(--white);}
+.av h4{font-family:"Sora";font-size:19px;letter-spacing:1px;color:var(--ink);margin-bottom:5px;}
+.av p{font-size:13px;color:var(--uni);line-height:1.6;font-weight:300;}
+
+/* SIGNUP */
+.signup-wrap{min-height:100vh;padding-top:68px;display:grid;grid-template-columns:1fr 1fr;}
+.signup-left{background:var(--ink);padding:80px 56px;display:flex;flex-direction:column;justify-content:center;border-right:2.5px solid var(--venus);}
+.signup-left h2{font-family:"Sora";font-size:clamp(44px,5vw,68px);letter-spacing:1px;line-height:.95;color:var(--white);margin-bottom:18px;}
+.signup-left h2 em{color:var(--venus);font-style:normal;}
+.signup-left>p{font-size:16px;color:rgba(255,249,240,.55);line-height:1.8;font-weight:300;max-width:360px;}
+.signup-perks{margin-top:36px;display:flex;flex-direction:column;gap:14px;}
+.perk{display:flex;align-items:flex-start;gap:12px;}
+.perk-num{font-family:"Sora";font-size:20px;color:var(--venus);flex-shrink:0;line-height:1.2;}
+.perk p{font-size:14px;color:rgba(255,249,240,.55);font-weight:300;line-height:1.5;}
+.signup-right{background:var(--bg);padding:80px 56px;display:flex;flex-direction:column;justify-content:center;}
+.signup-right h3{font-family:"Sora";font-size:40px;letter-spacing:1px;color:var(--ink);margin-bottom:6px;}
+.signup-right>p{font-size:14px;color:var(--uni);margin-bottom:32px;font-weight:300;}
+.form-group{margin-bottom:18px;}
+.form-label{display:block;font-size:11px;font-weight:700;color:var(--ink);letter-spacing:1.5px;margin-bottom:7px;text-transform:uppercase;}
+.form-input{width:100%;padding:13px 16px;border:2.5px solid var(--ink);border-radius:4px;background:var(--white);font-family:Sora,sans-serif;font-size:14px;color:var(--ink);outline:none;transition:box-shadow .2s;}
+.form-input:focus{box-shadow:3px 3px 0 var(--blue);}
+.form-input::placeholder{color:rgba(8,31,92,.3);}
+.form-select{width:100%;padding:13px 16px;border:2.5px solid var(--ink);border-radius:4px;background:var(--white);font-family:Sora,sans-serif;font-size:14px;color:var(--ink);outline:none;appearance:none;cursor:pointer;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.form-submit{width:100%;padding:15px;border-radius:4px;background:var(--ink);color:var(--white);border:2.5px solid var(--ink);font-family:Sora,sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;margin-top:8px;box-shadow:4px 4px 0 var(--blue);}
+.form-submit:hover{background:var(--blue);border-color:var(--blue);transform:translate(-1px,-1px);}
+.form-note{font-size:12px;color:var(--uni);text-align:center;margin-top:10px;}
+.signup-success{display:none;text-align:center;padding:40px 20px;}
+.signup-success h3{font-family:"Sora";font-size:44px;color:var(--blue);margin-bottom:12px;}
+.signup-success p{font-size:16px;color:var(--uni);line-height:1.75;}
+
+/* MEMBERS */
+.members-page{padding:120px 52px 80px;}
+.members-page h2{font-family:"Sora";font-size:52px;letter-spacing:1px;color:var(--ink);margin-bottom:6px;}
+.members-page>p{font-size:15px;color:var(--uni);margin-bottom:28px;}
+.members-count{display:inline-flex;align-items:center;gap:8px;background:var(--venus);border:2.5px solid var(--ink);padding:7px 18px;border-radius:100px;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:24px;box-shadow:2px 2px 0 var(--ink);}
+.members-table{width:100%;border-collapse:collapse;background:var(--white);border:2.5px solid var(--ink);border-radius:4px;overflow:hidden;box-shadow:4px 4px 0 var(--ink);}
+.members-table th{background:var(--ink);color:var(--white);padding:14px 18px;text-align:left;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;}
+.members-table td{padding:14px 18px;border-bottom:1px solid var(--border);font-size:14px;color:var(--ink);}
+.members-table tr:last-child td{border-bottom:none;}
+.members-table tr:hover td{background:var(--sky);}
+.members-empty{text-align:center;padding:60px;color:var(--uni);font-size:15px;}
+.badge-new{display:inline-block;padding:2px 10px;border-radius:100px;background:var(--venus);color:var(--ink);font-size:10px;font-weight:700;letter-spacing:1px;border:1px solid var(--ink);}
+
+/* ANIM */
+.a{opacity:0;transform:translateY(24px);transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1);}
+.a.in{opacity:1;transform:none;}
+.d1{transition-delay:.07s}.d2{transition-delay:.14s}.d3{transition-delay:.21s}.d4{transition-delay:.28s}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--ink);color:var(--white);padding:12px 26px;border-radius:4px;font-size:14px;font-weight:600;z-index:3000;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap;box-shadow:0 8px 32px rgba(0,0,0,.2);border:2px solid var(--venus);}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* MOBILE */
+@media(max-width:960px){
+  nav{padding:0 20px;}
+  .n-links{display:none;}
+  .ham{display:flex;}
+  .hero-inner{padding:40px 20px 200px;}
+  .hero-wall{width:100%;opacity:.3;}
+  .sec,.how-sec,.val-sec,.members-page{padding:72px 20px;}
+  .cta-sec{padding:80px 20px;}
+  .stats{grid-template-columns:1fr 1fr;}
+  .sc{border-bottom:1px solid var(--border);}
+  .mural-grid{grid-template-columns:1fr;height:auto;}
+  .mg{height:260px;}
+  .hobby-grid{grid-template-columns:1fr;background:var(--ink);}
+  .hc:first-child{grid-column:span 1;height:260px;}
+  .hc{height:220px;}
+  .ps-grid{grid-template-columns:1fr;}
+  .feat-grid{grid-template-columns:1fr;}
+  .how-steps{grid-template-columns:1fr 1fr;}
+  .val-cards{grid-template-columns:1fr 1fr;}
+  .val-total{padding:36px 24px;flex-direction:column;}
+  .hobbies-grid{grid-template-columns:1fr 1fr;padding:36px 20px 72px;}
+  .about-grid{grid-template-columns:1fr;}
+  .signup-wrap{grid-template-columns:1fr;}
+  .signup-left,.signup-right{padding:52px 24px;}
+  .graffiti-banner{height:220px;}
+  footer{padding:32px 20px;flex-direction:column;text-align:center;}
+  .f-links{justify-content:center;}
+  .page-hero{padding:120px 20px 40px;}
+  .mural-grid{height:auto;}
+}
+@media(max-width:560px){
+  .stats{grid-template-columns:1fr;}
+  .how-steps{grid-template-columns:1fr;}
+  .val-cards{grid-template-columns:1fr;}
+  .hobbies-grid{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div class="toast" id="toast"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="n-logo" onclick="showPage('home')">
+    <span class="logo-hobby">HOBBY</span>&nbsp;<span class="logo-space">SPACE</span>
+  </div>
+  <ul class="n-links">
+    <li><a onclick="showPage('home')">Home</a></li>
+    <li><a onclick="showPage('hobbies')">Hobbies</a></li>
+    <li><a onclick="showPage('about')">About</a></li>
+    <li><a onclick="showPage('members')">Members</a></li>
+  </ul>
+  <div class="n-right">
+    <button class="btn-ghost" onclick="showPage('signup')">Log In</button>
+    <button class="btn-join" onclick="showPage('signup')">Join Waitlist</button>
+  </div>
+  <div class="ham" id="ham"><span></span><span></span></div>
+</nav>
+
+<!-- ════ HOME PAGE ════ -->
+<div class="page active" id="page-home">
+
+  <section class="hero">
+
+    <div class="hero-wall">
+    </div>
+    <div class="hero-inner">
+      <div class="hero-tag"><span class="hero-tag-dot"></span>Early Access Now Open</div>
+      <h1>
+        FIND YOUR<br>
+        <span class="word-love">HOBBY.</span><br>
+        OWN IT.
+      </h1>
+      <p class="hero-sub">Discover, learn, and share the hobbies you love — with a community that keeps you going.</p>
+      <div class="hero-form">
+        <input class="hero-input" id="heroEmail" type="email" placeholder="your@email.com"/>
+        <button class="hero-cta" onclick="heroSignup()">Join Waitlist</button>
+      </div>
+      <p class="hero-note">Free early access. No credit card required.</p>
+      <div class="hero-pills">
+        <span class="hp active" onclick="showPage('hobbies')">Chess</span>
+        <span class="hp" onclick="showPage('hobbies')">Ceramics</span>
+        <span class="hp" onclick="showPage('hobbies')">Painting</span>
+        <span class="hp" onclick="showPage('hobbies')">Guitar</span>
+        <span class="hp" onclick="showPage('hobbies')">Photography</span>
+        <span class="hp" onclick="showPage('hobbies')">Sketching</span>
+      </div>
+    </div>
+    <div class="hero-mural-strip">
+    </div>
+  </section>
+
+  <div class="mq">
+    <div class="mq-track">
+      <span class="mq-item">Video Lessons <span class="mq-star">*</span></span>
+      <span class="mq-item">3D & AR <span class="mq-star">*</span></span>
+      <span class="mq-item">Live Workshops <span class="mq-star">*</span></span>
+      <span class="mq-item">Community <span class="mq-star">*</span></span>
+      <span class="mq-item">Marketplace <span class="mq-star">*</span></span>
+      <span class="mq-item">B2B Wellbeing <span class="mq-star">*</span></span>
+      <span class="mq-item">Progress Tracking <span class="mq-star">*</span></span>
+      <span class="mq-item">Video Lessons <span class="mq-star">*</span></span>
+      <span class="mq-item">3D & AR <span class="mq-star">*</span></span>
+      <span class="mq-item">Live Workshops <span class="mq-star">*</span></span>
+      <span class="mq-item">Community <span class="mq-star">*</span></span>
+      <span class="mq-item">Marketplace <span class="mq-star">*</span></span>
+      <span class="mq-item">B2B Wellbeing <span class="mq-star">*</span></span>
+      <span class="mq-item">Progress Tracking <span class="mq-star">*</span></span>
+    </div>
+  </div>
+
+  <div class="stats" style="border-top:2.5px solid var(--ink);">
+    <div class="sc a"><div class="sc-label">Projected Valuation</div><div class="sc-num" data-t="350" data-s="K+">0</div></div>
+    <div class="sc a d1"><div class="sc-label">Founding Hobbies</div><div class="sc-num" data-t="5">0</div></div>
+    <div class="sc a d2"><div class="sc-label">Revenue Channels</div><div class="sc-num" data-t="3" data-s="x">0</div></div>
+    <div class="sc a d3"><div class="sc-label">Motivation Goal</div><div class="sc-num" data-t="98" data-s="%">0</div></div>
+  </div>
+
+  <!-- MURAL SHOWCASE -->
+  <div class="mural-grid">
+    <div class="mg" onclick="showPage('hobbies')">
+      <img src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=1920&q=100" alt="Creative Toys" style="width:100%;height:100%;object-fit:cover;filter:brightness(.7) saturate(.9);transition:transform .6s,filter .5s;"/>
+      <div class="mg-over"></div>
+      <div class="mg-content">
+        <span class="mg-tag">Craft</span>
+        <h3>Creating Creative Toys.</h3>
+        <p>Handcraft, felt art, and textile creations — where imagination takes physical form.</p>
+      </div>
+    </div>
+    <div class="mg" onclick="showPage('hobbies')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" style="width:100%;height:100%;display:block;" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="rg1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FF2D55" stop-opacity="0.85"/><stop offset="100%" stop-color="#FF2D55" stop-opacity="0"/></radialGradient>
+    <radialGradient id="rg2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFD60A" stop-opacity="0.9"/><stop offset="100%" stop-color="#FFD60A" stop-opacity="0"/></radialGradient>
+    <radialGradient id="rg3" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#0A84FF" stop-opacity="0.85"/><stop offset="100%" stop-color="#0A84FF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="rg4" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#30D158" stop-opacity="0.85"/><stop offset="100%" stop-color="#30D158" stop-opacity="0"/></radialGradient>
+    <radialGradient id="rg5" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#BF5AF2" stop-opacity="0.85"/><stop offset="100%" stop-color="#BF5AF2" stop-opacity="0"/></radialGradient>
+    <radialGradient id="rg6" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FF9F0A" stop-opacity="0.85"/><stop offset="100%" stop-color="#FF9F0A" stop-opacity="0"/></radialGradient>
+    <radialGradient id="vig" cx="50%" cy="50%" r="70%"><stop offset="0%" stop-color="transparent"/><stop offset="100%" stop-color="#000" stop-opacity="0.5"/></radialGradient>
+    <filter id="gw"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <!-- Dark concrete wall -->
+  <rect width="960" height="500" fill="#1e1e1e"/>
+  <!-- Brick-like horizontal lines -->
+  <rect y="83" width="960" height="1.5" fill="#2a2a2a"/><rect y="166" width="960" height="1.5" fill="#2a2a2a"/><rect y="249" width="960" height="1.5" fill="#2a2a2a"/><rect y="332" width="960" height="1.5" fill="#2a2a2a"/><rect y="415" width="960" height="1.5" fill="#2a2a2a"/>
+  <!-- Vertical dividers -->
+  <line x1="240" y1="0" x2="238" y2="500" stroke="#252525" stroke-width="1.5"/><line x1="480" y1="0" x2="482" y2="500" stroke="#252525" stroke-width="1.5"/><line x1="720" y1="0" x2="718" y2="500" stroke="#252525" stroke-width="1.5"/>
+  <!-- Background spray blobs -->
+  <ellipse cx="100" cy="260" rx="190" ry="210" fill="url(#rg3)" opacity="0.75"/>
+  <ellipse cx="500" cy="180" rx="230" ry="190" fill="url(#rg5)" opacity="0.6"/>
+  <ellipse cx="870" cy="320" rx="190" ry="230" fill="url(#rg1)" opacity="0.7"/>
+  <ellipse cx="280" cy="430" rx="170" ry="130" fill="url(#rg4)" opacity="0.55"/>
+  <ellipse cx="730" cy="90" rx="150" ry="170" fill="url(#rg2)" opacity="0.6"/>
+  <!-- Bold graffiti A -->
+  <path d="M310 390 L368 80 L426 390" stroke="#FFD60A" stroke-width="24" fill="none" stroke-linejoin="round" stroke-linecap="round" filter="url(#gw)" opacity="0.97"/>
+  <path d="M310 390 L368 80 L426 390" stroke="#fff8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="0.25"/>
+  <line x1="326" y1="272" x2="410" y2="272" stroke="#FFD60A" stroke-width="24" stroke-linecap="round" filter="url(#gw)" opacity="0.97"/>
+  <line x1="326" y1="272" x2="410" y2="272" stroke="#fff8" stroke-width="3" stroke-linecap="round" opacity="0.25"/>
+  <!-- Bold graffiti R -->
+  <line x1="455" y1="390" x2="455" y2="80" stroke="#0A84FF" stroke-width="24" stroke-linecap="round" filter="url(#gw)" opacity="0.97"/>
+  <line x1="455" y1="390" x2="455" y2="80" stroke="#fff8" stroke-width="3" stroke-linecap="round" opacity="0.25"/>
+  <path d="M455 80 Q548 80 548 192 Q548 268 455 268" stroke="#0A84FF" stroke-width="24" fill="none" stroke-linecap="round" filter="url(#gw)" opacity="0.97"/>
+  <path d="M455 80 Q548 80 548 192 Q548 268 455 268" stroke="#fff8" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.25"/>
+  <path d="M455 268 L548 390" stroke="#0A84FF" stroke-width="24" fill="none" stroke-linecap="round" filter="url(#gw)" opacity="0.97"/>
+  <path d="M455 268 L548 390" stroke="#fff8" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.25"/>
+  <!-- Bold graffiti T -->
+  <line x1="578" y1="80" x2="690" y2="80" stroke="#30D158" stroke-width="24" stroke-linecap="round" filter="url(#gw)" opacity="0.97"/>
+  <line x1="578" y1="80" x2="690" y2="80" stroke="#fff8" stroke-width="3" stroke-linecap="round" opacity="0.25"/>
+  <line x1="634" y1="80" x2="634" y2="390" stroke="#30D158" stroke-width="24" stroke-linecap="round" filter="url(#gw)" opacity="0.97"/>
+  <line x1="634" y1="80" x2="634" y2="390" stroke="#fff8" stroke-width="3" stroke-linecap="round" opacity="0.25"/>
+  <!-- Paint drips -->
+  <path d="M368 390 Q371 418 368 446 Q367 460 369 475" stroke="#FFD60A" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.75"/>
+  <ellipse cx="368" cy="479" rx="7" ry="9" fill="#FFD60A" opacity="0.6"/>
+  <path d="M634 390 Q631 415 636 440 Q634 455 633 470" stroke="#30D158" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.65"/>
+  <ellipse cx="633" cy="475" rx="6" ry="8" fill="#30D158" opacity="0.55"/>
+  <path d="M548 390 Q552 408 549 425" stroke="#0A84FF" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.6"/>
+  <ellipse cx="549" cy="429" rx="5" ry="7" fill="#0A84FF" opacity="0.5"/>
+  <!-- Stars -->
+  <polygon points="770,55 779,80 806,80 784,96 792,121 770,105 748,121 756,96 734,80 761,80" fill="#FFD60A" opacity="0.92" filter="url(#gw)"/>
+  <polygon points="880,145 887,165 909,165 892,178 899,198 880,185 861,198 868,178 851,165 873,165" fill="#FF2D55" opacity="0.88" filter="url(#gw)"/>
+  <polygon points="75,55 81,72 99,72 86,83 91,100 75,89 59,100 64,83 51,72 69,72" fill="#30D158" opacity="0.9" filter="url(#gw)"/>
+  <!-- Circle medallion -->
+  <circle cx="800" cy="370" r="72" fill="none" stroke="#BF5AF2" stroke-width="9" opacity="0.75" filter="url(#gw)"/>
+  <circle cx="800" cy="370" r="56" fill="none" stroke="#BF5AF2" stroke-width="3" opacity="0.4"/>
+  <circle cx="800" cy="370" r="22" fill="#BF5AF2" opacity="0.65" filter="url(#gw)"/>
+  <!-- Spray dots scatter -->
+  <circle cx="300" cy="120" r="5" fill="#BF5AF2" opacity="0.85"/><circle cx="293" cy="136" r="3" fill="#BF5AF2" opacity="0.6"/><circle cx="314" cy="132" r="2" fill="#BF5AF2" opacity="0.5"/>
+  <circle cx="710" cy="205" r="6" fill="#FF9F0A" opacity="0.88"/><circle cx="722" cy="220" r="3.5" fill="#FF9F0A" opacity="0.65"/><circle cx="700" cy="218" r="2.5" fill="#FF9F0A" opacity="0.5"/>
+  <circle cx="850" cy="185" r="5" fill="#0A84FF" opacity="0.8"/><circle cx="843" cy="198" r="3" fill="#0A84FF" opacity="0.6"/>
+  <!-- Arrow -->
+  <path d="M835 55 L908 55 L886 33 M908 55 L886 77" stroke="#FF9F0A" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" filter="url(#gw)"/>
+  <!-- Figure with spray can -->
+  <ellipse cx="155" cy="135" rx="40" ry="44" fill="#FF2D55" opacity="0.92" filter="url(#gw)"/>
+  <path d="M115 175 Q92 255 82 355 L124 360 Q136 292 155 242 Q174 292 186 360 L228 355 Q218 255 195 175 Z" fill="#FF2D55" opacity="0.88"/>
+  <path d="M115 198 Q72 210 50 244" stroke="#FF2D55" stroke-width="15" fill="none" stroke-linecap="round" opacity="0.82"/>
+  <path d="M195 198 Q238 212 262 248" stroke="#FF2D55" stroke-width="15" fill="none" stroke-linecap="round" opacity="0.82"/>
+  <rect x="256" y="242" width="11" height="30" rx="3" fill="#FFD60A" opacity="0.92"/>
+  <rect x="253" y="235" width="16" height="9" rx="2" fill="#FFD60A" opacity="0.92"/>
+  <ellipse cx="262" cy="222" rx="28" ry="20" fill="url(#rg2)" opacity="0.85"/>
+  <!-- Vignette -->
+  <rect width="960" height="500" fill="url(#vig)"/>
+</svg>
+      <div class="mg-over"></div>
+      <div class="mg-content">
+        <span class="mg-tag">Community</span>
+        <h3>Your City. Your Canvas.</h3>
+        <p>Connect with local artists and hobbyists who see the world like you do.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOBBY GRID -->
+  <div style="background:var(--bg);padding:52px 52px 0;border-top:2.5px solid var(--ink);">
+    <div class="wrap">
+      <div class="eyebrow a">Our Hobbies</div>
+      <h2 class="sec-h a d1">WHAT YOU WILL <span class="hl">EXPLORE.</span></h2>
+    </div>
+  </div>
+  <div class="hobby-grid" style="margin-top:40px;">
+    <div class="hc" onclick="showPage('hobbies')">
+      <img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?w=1920&q=100" alt="Piano"/>
+      <div class="hc-over"></div>
+      <div class="hc-content">
+        <span class="hc-tag">Music</span>
+        <h3>Piano & Music</h3>
+        <p>From first notes to full compositions.</p>
+      </div>
+    </div>
+    <div class="hc" onclick="showPage('hobbies')">
+      <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=1920&q=100" alt="Ceramics"/>
+      <div class="hc-over"></div>
+      <div class="hc-content">
+        <span class="hc-tag">Craft</span>
+        <h3>Ceramics</h3>
+        <p>Shape, fire, and glaze.</p>
+      </div>
+    </div>
+    <div class="hc" onclick="showPage('hobbies')">
+      <img src="https://images.unsplash.com/photo-1529699211952-734e80c4d42b?w=1920&q=100" alt="Chess"/>
+      <div class="hc-over"></div>
+      <div class="hc-content">
+        <span class="hc-tag">Strategy</span>
+        <h3>Chess</h3>
+        <p>Sharpen your mind with every move.</p>
+      </div>
+    </div>
+  </div>
+  <div style="padding:52px 52px 0;background:var(--bg);border-top:2.5px solid var(--ink);"></div>
+
+  <!-- GRAFFITI BANNER -->
+  <div class="graffiti-banner">
+    <div class="graffiti-banner-bg"></div>
+    <div style="position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;">
+      <div style="position:absolute;width:200px;height:200px;border-radius:50%;border:40px solid rgba(186,214,235,.06);top:-60px;left:10%;"></div>
+      <div style="position:absolute;width:300px;height:300px;border-radius:50%;border:50px solid rgba(208,227,255,.05);bottom:-100px;right:5%;"></div>
+      <div style="position:absolute;font-family:Sora,sans-serif;font-size:180px;color:rgba(255,249,240,.03);letter-spacing:8px;top:-20px;right:80px;line-height:1;">★</div>
+    </div>
+    <div class="graffiti-text">
+      <h2>FOLLOW YOUR<br><em>PASSION.</em></h2>
+      <p>Whatever lights you up — Hobby Space is where it grows.</p>
+    </div>
+  </div>
+
+  <!-- PROBLEM / SOLUTION -->
+  <section class="ps-sec sec">
+    <div class="wrap">
+      <div class="eyebrow a">The Challenge</div>
+      <h2 class="sec-h a d1">WHY HOBBIES <span class="hl-dark">FADE AWAY.</span></h2>
+      <div class="ps-grid">
+        <div class="ps-card prob a d2">
+          <div class="ps-big">01</div>
+          <span class="ps-label l1">Problem</span>
+          <h3>No Single Place to Grow.</h3>
+          <p>People want to learn and deepen hobbies — but face scattered resources, no structure, and no real community. Motivation fades. Passions get abandoned.</p>
+        </div>
+        <div class="ps-card sol a d3">
+          <div class="ps-big">02</div>
+          <span class="ps-label l2">Solution</span>
+          <h3>One Platform. Everything.</h3>
+          <p>Hobby Space unites curated learning, 3D/AR experiences, live expert sessions, and genuine community — all in one space. We turn hobbies into lasting passions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THREE PILLARS -->
+  <section class="feat-sec sec">
+    <div class="wrap">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:52px;" class="a">
+        <div>
+          <div class="eyebrow">What We Are Building</div>
+          <h2 class="sec-h">THREE CORE <span class="hl">PILLARS.</span></h2>
+        </div>
+        <p style="font-size:16px;color:var(--uni);line-height:1.8;font-weight:300;">Built to keep you learning, connected, and inspired every single day.</p>
+      </div>
+      <div class="feat-grid">
+        <div class="feat a d1"><div class="feat-n">01</div><h3>Learn</h3><p>On-demand video lessons, 3D/AR guides, and live workshops with professionals — at your own level and pace.</p></div>
+        <div class="feat a d2"><div class="feat-n">02</div><h3>Connect</h3><p>Find people who share your exact hobby. Build friendships, join groups, and grow together in real life and online.</p></div>
+        <div class="feat a d3"><div class="feat-n">03</div><h3>Grow</h3><p>Track progress, share your journey, shop curated gear — and never lose the spark that started it all.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-sec">
+    <div class="wrap">
+      <div class="eyebrow a">The Journey</div>
+      <h2 class="sec-h a d1">FOUR STEPS TO YOUR BEST HOBBY LIFE.</h2>
+      <div class="how-steps">
+        <div class="step a d1"><div class="step-n">01</div><h3>Choose</h3><p>Pick from our library or add your own. Personalised from day one.</p><span class="step-bar"></span></div>
+        <div class="step a d2"><div class="step-n">02</div><h3>Learn</h3><p>Video, 3D, and live workshops at your own pace and level.</p><span class="step-bar"></span></div>
+        <div class="step a d3"><div class="step-n">03</div><h3>Connect</h3><p>Join groups, share progress, find your people.</p><span class="step-bar"></span></div>
+        <div class="step a d4"><div class="step-n">04</div><h3>Grow</h3><p>Track milestones and never lose the spark that started it all.</p><span class="step-bar"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUATION -->
+  <section class="val-sec sec">
+    <div class="wrap">
+      <div class="eyebrow a">Berkus Method Valuation</div>
+      <h2 class="sec-h a d1">THE NUMBERS BEHIND <span class="hl">THE VISION.</span></h2>
+      <div class="val-cards">
+        <div class="vc a"><div class="vc-n">$100K</div><div class="vc-l">Idea Quality</div></div>
+        <div class="vc a d1"><div class="vc-n">$100K</div><div class="vc-l">Team Competency</div></div>
+        <div class="vc a d2"><div class="vc-n">$50K</div><div class="vc-l">Prototype & Tech</div></div>
+        <div class="vc a d3"><div class="vc-n">$50K</div><div class="vc-l">Partnerships</div></div>
+        <div class="vc a d4"><div class="vc-n">$50K</div><div class="vc-l">Product Launch</div></div>
+      </div>
+      <div class="val-total a">
+        <div><div class="vt-h">Total Projected Valuation</div><div class="vt-n">$350,000</div></div>
+        <div class="vt-r">Calculated using the Berkus Method — evaluating idea quality, team, prototype progress, strategic partnerships, and launch readiness at early stage.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-sec">
+    <h2 class="a">START YOUR<br>HOBBY <span class="hl">JOURNEY.</span></h2>
+    <p class="a d1">Join our waitlist. Be first when we launch with our five founding hobbies.</p>
+    <div class="cta-form a d2">
+      <input class="cta-input" id="ctaEmail" type="email" placeholder="your@email.com"/>
+      <button class="cta-submit" onclick="ctaSignup()">Join Waitlist</button>
+    </div>
+    <p class="cta-note a d3">Free early access. No spam, ever.</p>
+  </section>
+
+  <footer>
+    <div class="f-logo"><span class="fl-h">HOBBY</span>&nbsp;<span class="fl-s">SPACE</span></div>
+    <div class="f-links">
+      <a onclick="showPage('home')">Home</a>
+      <a onclick="showPage('hobbies')">Hobbies</a>
+      <a onclick="showPage('about')">About</a>
+      <a onclick="showPage('signup')">Join Waitlist</a>
+    </div>
+    <p>2025 Hobby Space. Pre-launch. Built for the passionate.</p>
+  </footer>
+</div>
+
+<!-- ════ HOBBIES PAGE ════ -->
+<div class="page" id="page-hobbies">
+  <div class="page-hero">
+    <div class="eyebrow a">Discover</div>
+    <h1 class="a d1">ALL OUR <em>HOBBIES.</em></h1>
+    <p class="a d2">Six carefully chosen hobbies at launch — each with community, content, and live workshops.</p>
+  </div>
+  <div class="hobbies-grid">
+    <div class="hobby-card a"><img src="https://images.unsplash.com/photo-1529699211952-734e80c4d42b?w=1920&q=100" alt=""/><div class="hobby-card-over"></div><div class="hobby-card-body"><span class="hobby-tag">Strategy</span><h3>Chess & Board Games</h3><p>Openings, tactics, and endgames.</p></div></div>
+    <div class="hobby-card a d1"><img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=1920&q=100" alt=""/><div class="hobby-card-over"></div><div class="hobby-card-body"><span class="hobby-tag">Craft</span><h3>Ceramics & Pottery</h3><p>Shape clay, master glazing.</p></div></div>
+    <div class="hobby-card a d2"><img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=1920&q=100" alt=""/><div class="hobby-card-over"></div><div class="hobby-card-body"><span class="hobby-tag">Art</span><h3>Painting</h3><p>Watercolour, acrylics, oils.</p></div></div>
+    <div class="hobby-card a d1"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=1920&q=100" alt=""/><div class="hobby-card-over"></div><div class="hobby-card-body"><span class="hobby-tag">Visual</span><h3>Photography</h3><p>Composition, lighting, editing.</p></div></div>
+    <div class="hobby-card a d2"><img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=1920&q=100" alt=""/><div class="hobby-card-over"></div><div class="hobby-card-body"><span class="hobby-tag">Music</span><h3>Guitar & Songwriting</h3><p>Chords to full compositions.</p></div></div>
+    <div class="hobby-card a d3"><img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=1920&q=100" alt=""/><div class="hobby-card-over"></div><div class="hobby-card-body"><span class="hobby-tag">Art</span><h3>Sketching & Drawing</h3><p>Pencil, ink, and imagination.</p></div></div>
+  </div>
+  <footer>
+    <div class="f-logo"><span class="fl-h">HOBBY</span>&nbsp;<span class="fl-s">SPACE</span></div>
+    <div class="f-links"><a onclick="showPage('home')">Home</a><a onclick="showPage('hobbies')">Hobbies</a><a onclick="showPage('about')">About</a><a onclick="showPage('signup')">Join Waitlist</a></div>
+    <p>2025 Hobby Space. Pre-launch.</p>
+  </footer>
+</div>
+
+<!-- ════ ABOUT PAGE ════ -->
+<div class="page" id="page-about">
+  <div class="page-hero">
+    <div class="eyebrow a">About Hobby Space</div>
+    <h1 class="a d1">BUILT FOR THE <em>PASSIONATE.</em></h1>
+    <p class="a d2">We are building the place where hobbies stop fading and start thriving.</p>
+  </div>
+  <section class="sec" style="background:var(--white);">
+    <div class="about-grid">
+      <div class="about-img a"><img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?w=1200&q=90" style="width:100%;height:100%;object-fit:cover;object-position:center;" alt="Hobby items"/></div>
+      <div class="about-text">
+        <div class="eyebrow a">Our Story</div>
+        <h2 class="a d1">BORN FROM A <em>SIMPLE</em> OBSERVATION.</h2>
+        <p class="a d2">People have hobbies they love, but life gets in the way. Motivation fades. Resources are scattered. The community is missing.</p>
+        <p class="a d2">We are building the platform that changes that — one hobby at a time. Starting with five founding hobbies, we are creating a home where passion thrives.</p>
+        <div class="about-vals a d3">
+          <div class="av"><h4>Mission</h4><p>Make every hobby a lasting, joyful part of life — not just a passing interest.</p></div>
+          <div class="av"><h4>Vision</h4><p>The world's most complete hobby platform — learn, connect, and grow.</p></div>
+          <div class="av"><h4>Status</h4><p>Pre-launch. Join the waitlist to be first in the door.</p></div>
+          <div class="av"><h4>Team</h4><p>Five passionate founders building something the world genuinely needs.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="f-logo"><span class="fl-h">HOBBY</span>&nbsp;<span class="fl-s">SPACE</span></div>
+    <div class="f-links"><a onclick="showPage('home')">Home</a><a onclick="showPage('hobbies')">Hobbies</a><a onclick="showPage('about')">About</a><a onclick="showPage('signup')">Join Waitlist</a></div>
+    <p>2025 Hobby Space. Pre-launch.</p>
+  </footer>
+</div>
+
+<!-- ════ SIGNUP PAGE ════ -->
+<div class="page" id="page-signup">
+  <div class="signup-wrap">
+    <div class="signup-left">
+      <h2>JOIN THE<br><em>WAITLIST.</em></h2>
+      <p>Be among the first to access Hobby Space when we launch with our five founding hobbies.</p>
+      <div class="signup-perks">
+        <div class="perk"><div class="perk-num">01</div><p>Free early access — no credit card needed</p></div>
+        <div class="perk"><div class="perk-num">02</div><p>Priority access to all five founding hobbies</p></div>
+        <div class="perk"><div class="perk-num">03</div><p>Exclusive workshop invitations before public launch</p></div>
+        <div class="perk"><div class="perk-num">04</div><p>Shape the platform — your feedback drives what we build</p></div>
+      </div>
+    </div>
+    <div class="signup-right">
+      <div id="signupForm">
+        <h3>Sign Up</h3>
+        <p>Fill in your details and we will be in touch.</p>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">First Name</label><input class="form-input" id="sfName" type="text" placeholder="Ana"/></div>
+          <div class="form-group"><label class="form-label">Last Name</label><input class="form-input" id="slName" type="text" placeholder="Beridze"/></div>
+        </div>
+        <div class="form-group"><label class="form-label">Email Address</label><input class="form-input" id="sEmail" type="email" placeholder="ana@example.com"/></div>
+        <div class="form-group"><label class="form-label">Favourite Hobby</label>
+          <select class="form-select" id="sHobby">
+            <option value="">Select a hobby...</option>
+            <option>Chess & Board Games</option><option>Ceramics & Pottery</option>
+            <option>Painting</option><option>Photography</option>
+            <option>Guitar & Songwriting</option><option>Sketching & Drawing</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">How Did You Hear About Us?</label>
+          <select class="form-select" id="sSource">
+            <option value="">Select...</option>
+            <option>Friend or colleague</option><option>Social media</option>
+            <option>Search engine</option><option>Event or presentation</option><option>Other</option>
+          </select>
+        </div>
+        <button class="form-submit" onclick="submitSignup()">Join the Waitlist</button>
+        <p class="form-note">We will never share your data. Privacy first.</p>
+      </div>
+      <div class="signup-success" id="signupSuccess">
+        <h3>You are on the list!</h3>
+        <p>Thank you for joining Hobby Space.<br>We will be in touch soon.</p>
+        <button class="btn-join" style="margin-top:24px;" onclick="showPage('home')">Back to Home</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ MEMBERS PAGE ════ -->
+<div class="page" id="page-members">
+  <div class="members-page">
+    <div class="eyebrow">Waitlist</div>
+    <h2>Signed Up Members</h2>
+    <p>Everyone who has joined the Hobby Space waitlist.</p>
+    <div class="members-count" id="membersCount">0 members</div>
+    <table class="members-table">
+      <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Hobby</th><th>Source</th><th>Signed Up</th></tr></thead>
+      <tbody id="membersBody"><tr><td colspan="6" class="members-empty">No signups yet. Share the waitlist!</td></tr></tbody>
+    </table>
+  </div>
+  <footer>
+    <div class="f-logo"><span class="fl-h">HOBBY</span>&nbsp;<span class="fl-s">SPACE</span></div>
+    <div class="f-links"><a onclick="showPage('home')">Home</a><a onclick="showPage('hobbies')">Hobbies</a><a onclick="showPage('signup')">Join Waitlist</a></div>
+    <p>2025 Hobby Space.</p>
+  </footer>
+</div>
+
+<script>
+let members=JSON.parse(localStorage.getItem("hs_members")||"[]");
+
+function showPage(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("page-"+id).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(id==="members")renderMembers();
+  setTimeout(initAnim,80);
+  document.querySelector(".n-links").style="";
+}
+
+window.addEventListener("scroll",()=>{
+  document.getElementById("prog").style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+"%";
+  document.getElementById("nav").classList.toggle("sc",window.scrollY>60);
+});
+
+function initAnim(){
+  const io=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target);}});},{threshold:.1});
+  document.querySelectorAll(".a:not(.in)").forEach(el=>io.observe(el));
+}
+initAnim();
+
+function animCount(el){
+  const t=+el.dataset.t,s=el.dataset.s||"";
+  let n=0;const dur=1400,step=16,inc=t/(dur/step);
+  const tm=setInterval(()=>{n=Math.min(n+inc,t);el.textContent=Math.floor(n)+s;if(n>=t)clearInterval(tm);},step);
+}
+new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.querySelectorAll("[data-t]").forEach(animCount);});},{threshold:.3}).observe(document.querySelector(".stats"));
+
+function showToast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000);}
+function saveMembers(){localStorage.setItem("hs_members",JSON.stringify(members));}
+function addMember(d){members.unshift({...d,id:Date.now(),date:new Date().toLocaleString()});saveMembers();}
+
+// ── FORMSPREE CONFIG ──────────────────────────────────────────
+// Replace YOUR_FORM_ID with your Formspree form ID (e.g. "xrgvabcd")
+// Get one free at https://formspree.io
+const FORMSPREE_URL="https://formspree.io/f/mwvwzwqw";
+
+async function sendToFormspree(data){
+  try{
+    const res=await fetch(FORMSPREE_URL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)});
+    if(!res.ok) throw new Error("Network error");
+    return true;
+  }catch(err){console.error("Formspree error:",err);return false;}
+}
+
+async function heroSignup(){
+  const btn=document.querySelector(".hero-cta");
+  const e=document.getElementById("heroEmail").value.trim();
+  if(!e||!e.includes("@")){showToast("Please enter a valid email.");return;}
+  btn.textContent="Sending...";btn.disabled=true;
+  const ok=await sendToFormspree({email:e,source:"Hero form"});
+  btn.textContent="Join Waitlist";btn.disabled=false;
+  if(!ok){showToast("Something went wrong. Please try again.");return;}
+  addMember({name:"Via Homepage",email:e,hobby:"—",source:"Hero form"});
+  document.getElementById("heroEmail").value="";
+  document.getElementById("heroEmail").placeholder="You are on the list!";
+  showToast("Welcome to Hobby Space!");
+}
+async function ctaSignup(){
+  const e=document.getElementById("ctaEmail").value.trim();
+  if(!e||!e.includes("@")){showToast("Please enter a valid email.");return;}
+  const ok=await sendToFormspree({email:e,source:"CTA form"});
+  if(!ok){showToast("Something went wrong. Please try again.");return;}
+  addMember({name:"Via CTA",email:e,hobby:"—",source:"CTA form"});
+  document.getElementById("ctaEmail").value="";
+  showToast("You are on the waitlist!");
+}
+async function submitSignup(){
+  const fn=document.getElementById("sfName").value.trim();
+  const ln=document.getElementById("slName").value.trim();
+  const e=document.getElementById("sEmail").value.trim();
+  const h=document.getElementById("sHobby").value;
+  const s=document.getElementById("sSource").value;
+  if(!fn){showToast("Please enter your first name.");return;}
+  if(!e||!e.includes("@")){showToast("Please enter a valid email.");return;}
+  const ok=await sendToFormspree({name:fn+" "+ln,email:e,hobby:h||"—",source:s||"—"});
+  if(!ok){showToast("Something went wrong. Please try again.");return;}
+  addMember({name:fn+" "+ln,email:e,hobby:h||"—",source:s||"—"});
+  document.getElementById("signupForm").style.display="none";
+  document.getElementById("signupSuccess").style.display="block";
+  showToast("Welcome to Hobby Space!");
+}
+function renderMembers(){
+  const tbody=document.getElementById("membersBody");
+  const count=document.getElementById("membersCount");
+  count.textContent=members.length+(members.length===1?" member":" members");
+  if(!members.length){tbody.innerHTML="<tr><td colspan='6' class='members-empty'>No signups yet. Share the waitlist!</td></tr>";return;}
+  tbody.innerHTML=members.map((m,i)=>`<tr><td>${members.length-i}</td><td>${m.name}${i===0?" <span class='badge-new'>NEW</span>":""}</td><td>${m.email}</td><td>${m.hobby}</td><td>${m.source}</td><td>${m.date}</td></tr>`).join("");
+}
+
+document.getElementById("ham").addEventListener("click",()=>{
+  const l=document.querySelector(".n-links");
+  if(l.style.display==="flex")l.style="";
+  else l.style.cssText="display:flex;flex-direction:column;position:fixed;top:68px;left:0;right:0;background:rgba(255,249,240,.98);padding:20px 24px;gap:16px;border-bottom:2.5px solid var(--ink);z-index:900;";
+});
+
+// Hero bg parallax
+window.addEventListener("scroll",()=>{
+  const bg=document.getElementById("heroBgPhoto");
+  if(bg)bg.style.transform="scale(1.04) translateY("+window.scrollY*.06+"px)";
+});
+</script>
+</body>
+</html>
